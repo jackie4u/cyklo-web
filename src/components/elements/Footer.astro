@@ -1,5 +1,6 @@
 ---
 import Container from "../shared/Container.astro";
+import { SiteConfig } from "../../utils/config";
 ---
 
 <div class="mt-16"></div>
@@ -49,34 +50,22 @@ import Container from "../shared/Container.astro";
               itemscope
               itemtype="http://schema.org/OpeningHoursSpecification"
             >
-              <li
-                itemprop="dayOfWeek"
-                itemscope
-                itemtype="http://schema.org/DayOfWeek"
-              >
-                <span itemprop="name">Pondělí - Pátek</span>:
-                <time itemprop="opens" datetime="09:00">9:00</time> -
-                <time itemprop="closes" datetime="17:00">17:00</time>
-              </li>
-              <li
-                itemprop="dayOfWeek"
-                itemscope
-                itemtype="http://schema.org/DayOfWeek"
-              >
-                <span itemprop="name">Sobota</span>: Zavřeno
-                <!-- 
-                  <span itemprop="name">Sobota</span>:
-                  <time itemprop="opens" datetime="09:00">9:00</time> -
-                  <time itemprop="closes" datetime="12:00">12:00</time> 
-                -->
-              </li>
-              <li
-                itemprop="dayOfWeek"
-                itemscope
-                itemtype="http://schema.org/DayOfWeek"
-              >
-                <span itemprop="name">Neděle</span>: Zavřeno
-              </li>
+              {SiteConfig.openingHours.map((oh) => (
+                <li
+                  itemprop="dayOfWeek"
+                  itemscope
+                  itemtype="http://schema.org/DayOfWeek"
+                >
+                  <span itemprop="name">{oh.label}</span>:{" "}
+                  {oh.schema ? (
+                    <>
+                      <time itemprop="opens" datetime={oh.schema.opens}>{oh.schema.opens.replace(/^0/, '')}</time> - <time itemprop="closes" datetime={oh.schema.closes}>{oh.schema.closes}</time>
+                    </>
+                  ) : (
+                    oh.time
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -88,17 +77,17 @@ import Container from "../shared/Container.astro";
               <li>
                 Mobil:
                 <a
-                  href="tel:+420603898162"
+                  href={`tel:${SiteConfig.contact.phoneLink}`}
                   class="text-primary font-semibold hover:underline transition duration-300"
-                  >+420 603 898 162</a
+                  >{SiteConfig.contact.phone}</a
                 >
               </li>
               <li>
                 Email:
                 <a
-                  href="mailto:info@vackar.cz"
+                  href={`mailto:${SiteConfig.contact.email}`}
                   class="text-primary font-semibold hover:underline transition duration-300"
-                  >info@vackar.cz</a
+                  >{SiteConfig.contact.email}</a
                 >
               </li>
             </ul>
@@ -113,7 +102,7 @@ import Container from "../shared/Container.astro";
             {/* Social Media Links (replace with your actual links) */}
             <div class="mt-8 flex space-x-4">
               <a
-                href="https://www.facebook.com/cyklo.vackar"
+                href={SiteConfig.contact.facebook}
                 target="_blank"
                 class="transition hover:text-heading-1 hover:scale-105"
               >

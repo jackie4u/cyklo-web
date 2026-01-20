@@ -2,12 +2,7 @@
 // import Button from "../shared/Button.astro";
 import Container from "../shared/Container.astro";
 import Title from "../shared/Title.astro";
-// Konfigurace mimořádného volna
-const temporaryClosure = {
-  isActive: true, // Přepínač pro zobrazení/skrytí
-  label: "26. - 30. října",
-  status: "Zavřeno 🔒"
-};
+import { SiteConfig } from "../../utils/config";
 ---
 
 <section id="kontakt" class="pb-20">
@@ -17,7 +12,8 @@ const temporaryClosure = {
       class="flex-1 w-full lg:w-1/2 lg:h-auto relative lg:max-w-none lg:mx-0 mx-auto max-w-3xl mb-8 lg:mb-0"
     >
       <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2592.7157234034935!2d17.10943937691797!3d49.47098585740116!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471257472823fcbb%3A0x2376b835706c52a2!2sUprkova%2074%2F16%2C%20796%2001%20Prost%C4%9Bjov%201!5e0!3m2!1scs!2scz!4v1722628347315!5m2!1scs!2scz"
+        src={SiteConfig.contact.mapLink}
+        title="Mapa prodejny"
         width="600"
         height="450"
         style="border:0;"
@@ -48,31 +44,24 @@ h-full rounded-3xl object-cover"></iframe>
             itemscope
             itemtype="http://schema.org/OpeningHoursSpecification"
           >
-            <li
-              itemprop="dayOfWeek"
-              itemscope
-              itemtype="http://schema.org/DayOfWeek"
-            >
-              <span itemprop="name">Pondělí - Pátek</span>:
-              <time itemprop="opens" datetime="09:00">9:00</time> -
-              <time itemprop="closes" datetime="17:00">17:00</time>
-            </li>
-            <li
-              itemprop="dayOfWeek"
-              itemscope
-              itemtype="http://schema.org/DayOfWeek"
-            >
-              <span itemprop="name">Sobota</span>: Zavřeno
-            </li>
-            <li
-              itemprop="dayOfWeek"
-              itemscope
-              itemtype="http://schema.org/DayOfWeek"
-            >
-              <span itemprop="name">Neděle</span>: Zavřeno
-            </li>
-            {temporaryClosure.isActive && (
-              <li class="text-red-600 font-bold mt-2"> <span>{temporaryClosure.label}</span>: {temporaryClosure.status}
+            {SiteConfig.openingHours.map((oh) => (
+              <li
+                itemprop="dayOfWeek"
+                itemscope
+                itemtype="http://schema.org/DayOfWeek"
+              >
+                <span itemprop="name">{oh.label}</span>:{" "}
+                {oh.schema ? (
+                  <>
+                    <time itemprop="opens" datetime={oh.schema.opens}>{oh.schema.opens.replace(/^0/, '')}</time> - <time itemprop="closes" datetime={oh.schema.closes}>{oh.schema.closes}</time>
+                  </>
+                ) : (
+                  oh.time
+                )}
+              </li>
+            ))}
+            {SiteConfig.temporaryClosure.isActive && (
+              <li class="text-red-600 font-bold mt-2"> <span>{SiteConfig.temporaryClosure.label}</span>: {SiteConfig.temporaryClosure.status}
               </li>
             )}
           </ul>
@@ -85,17 +74,17 @@ h-full rounded-3xl object-cover"></iframe>
             <li>
               Mobil:
               <a
-                href="tel:+420603898162"
+                href={`tel:${SiteConfig.contact.phoneLink}`}
                 class="text-primary font-semibold hover:underline transition duration-300"
-                >+420 603 898 162</a
+                >{SiteConfig.contact.phone}</a
               >
             </li>
             <li>
               Email:
               <a
-                href="mailto:info@vackar.cz"
+                href={`mailto:${SiteConfig.contact.email}`}
                 class="text-primary font-semibold hover:underline transition duration-300"
-                >info@vackar.cz</a
+                >{SiteConfig.contact.email}</a
               >
             </li>
           </ul>
@@ -110,7 +99,7 @@ h-full rounded-3xl object-cover"></iframe>
           {/* Social Media Links (replace with your actual links) */}
           <div class="mt-8 flex space-x-4">
             <a
-              href="https://www.facebook.com/cyklo.vackar"
+              href={SiteConfig.contact.facebook}
               target="_blank"
               class="transition hover:text-heading-1 hover:scale-105"
             >
