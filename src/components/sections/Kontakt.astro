@@ -2,6 +2,12 @@
 // import Button from "../shared/Button.astro";
 import Container from "../shared/Container.astro";
 import Title from "../shared/Title.astro";
+// Konfigurace mimořádného volna
+const temporaryClosure = {
+  isActive: true, // Přepínač pro zobrazení/skrytí
+  label: "26. - 30. října",
+  status: "Zavřeno 🔒"
+};
 ---
 
 <section id="kontakt" class="pb-20">
@@ -57,11 +63,6 @@ h-full rounded-3xl object-cover"></iframe>
               itemtype="http://schema.org/DayOfWeek"
             >
               <span itemprop="name">Sobota</span>: Zavřeno
-                <!-- 
-                  <span itemprop="name">Sobota</span>:
-                  <time itemprop="opens" datetime="09:00">9:00</time> -
-                  <time itemprop="closes" datetime="12:00">12:00</time> 
-                -->
             </li>
             <li
               itemprop="dayOfWeek"
@@ -70,13 +71,10 @@ h-full rounded-3xl object-cover"></iframe>
             >
               <span itemprop="name">Neděle</span>: Zavřeno
             </li>
-            <li
-              itemprop="dayOfWeek"
-              itemscope
-              itemtype="http://schema.org/DayOfWeek"
-            >
-              <span itemprop="name">Pá 17. října </span>: Zavřeno 🔒
-            </li>
+            {temporaryClosure.isActive && (
+              <li class="text-red-600 font-bold mt-2"> <span>{temporaryClosure.label}</span>: {temporaryClosure.status}
+              </li>
+            )}
           </ul>
         </div>
         <div>
