@@ -33,7 +33,7 @@ export const SiteConfig = {
   ],
   temporaryClosure: {
     isActive: true,
-    label: "26. - 30. října",
+    label: "29. června - 6. července",
     status: "Zavřeno 🔒"
   }
 };
