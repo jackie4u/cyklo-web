@@ -33,7 +33,7 @@ export const SiteConfig = {
   ],
   temporaryClosure: {
     isActive: true,
-    label: "pátek 7. července",
-    status: "Zavřeno 🔒"
+    label: "10. a 11. září (čtvrtek a pátek)",
+    status: "zavřeno z důvodu 🚲 cyklistických závodů 🏁"
   }
 };
